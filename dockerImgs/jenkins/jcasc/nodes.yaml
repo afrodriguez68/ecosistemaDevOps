@@ -19,4 +19,32 @@ jenkins:
                 workingDir: "/home/jenkins/agent"
                 resourceRequestCpu: "400m"
                 resourceRequestMemory: "512Mi"
+          - name: CI
+            label: CI
+            namespace: default
+            serviceAccount: jenkins
+            containers:
+              - name: jnlp
+                image: jenkins/inbound-agent:alpine-jdk17
+                privileged: true
+                ttyEnabled: true
+                workingDir: "/home/jenkins/agent"
+                resourceRequestCpu: "400m"
+                resourceRequestMemory: "512Mi"
+              - name: git
+                image: alpine/git:latest
+                command: "cat"
+                ttyEnabled: true
+              - name: golang
+                image: golang:1.23-alpine
+                command: "cat"
+                ttyEnabled: true
+              - name: snyk
+                image: snyk/snyk:docker
+                command: "cat"
+                ttyEnabled: true
+              - name: docker
+                image: docker:27-cli
+                command: "cat"
+                ttyEnabled: true
                
