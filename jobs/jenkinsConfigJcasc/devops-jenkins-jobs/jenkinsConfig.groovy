@@ -14,7 +14,6 @@ pipelineJob('ENTREGAUNISABANA/CI-CD-Pipeline') {
 pipeline {
     agent { label 'CI' }
     options {
-        timestamps()
         disableConcurrentBuilds()
         buildDiscarder(logRotator(numToKeepStr: '10'))
     }
