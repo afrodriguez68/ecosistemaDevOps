@@ -1,0 +1,31 @@
+jobs:
+  - script: |
+      folder('JenkinsConfig') {
+          displayName('JenkinsConfig')
+          description('Folder to store Jenkins Configuration Jobs')
+      }
+
+      job('JenkinsConfig/devops-jenkins-jobs') {
+          displayName('devops-jenkins-jobs')
+          description('Seed job to execute Job DSL from repository')
+          scm {
+              git {
+                  remote {
+                      credentials('git-creds-devops')
+                      url('https://github.com/afrodriguez68/ecosistemaDevOps.git')
+                  }
+                  branch('*/master')
+              }
+          }
+          steps {
+              jobDsl {
+                  targets('jobs/jenkinsConfigJcasc/devops-jenkins-jobs/jenkinsConfig.groovy')
+                  removedJobAction('DISABLE')
+                  removedViewAction('DELETE')
+                  lookupStrategy('SEED_JOB')
+              }
+          }
+          logRotator {
+              numToKeep(5)
+          }
+      }

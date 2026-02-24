@@ -1,0 +1,14 @@
+kind: Service
+apiVersion: v1
+metadata:
+  name: jenkinsjcasc-service
+  labels:
+    app:  jenkinsjcasc
+spec:
+  ports:
+  - name: jenkinsjcasc
+    port: 8080
+    nodePort: 30001
+  type: NodePort
+  selector:
+    app:  jenkinsjcasc

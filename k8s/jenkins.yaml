@@ -1,0 +1,89 @@
+jenkins:
+  systemMessage: "Configuration as Code plugin Andres Rodriguez\n\n"
+  clouds:
+  - kubernetes:
+      containerCap: 10
+      containerCapStr: "10"
+      credentialsId: "kubernetes-jenkins"
+      jenkinsUrl: "http://10.96.73.173:8080/"
+      name: "kubernetes"
+      namespace: "laboratorios"
+      skipTlsVerify: true
+      webSocket: true
+      templates:
+      - containers:
+        - args: "9999999"
+          command:  "sleep"
+          image:  "mcr.microsoft.com/azure-cli"
+          name: "functions-agent"
+        label:  "functions-azure-agent"
+        name: "functions-agent-jenkins"
+        namespace:  "laboratorios"
+  
+credentials:
+  system:
+    domainCredentials:
+      - credentials:
+          - usernamePassword:
+              scope: GLOBAL
+              id: "jenkins-github-token"
+              username: ${JENKINS_GITHUB_USER}
+              password: ${JENKINS_GITHUB_TOKEN}
+              description: "token key for GitHub"
+          - string:
+              description: "Credencial para contenedores en kubernetes"
+              id: "kubernetes-jenkins"
+              scope: GLOBAL
+              secret: ${jenkins-slave-token}
+
+
+unclassified:
+  globalLibraries:
+    libraries:
+    - defaultVersion: "shared-libreries"
+      name: "shared-library"
+      retriever:
+        modernSCM:
+          libraryPath: ""
+          scm:
+            git:
+              credentialsId: "jenkins-github-token"
+              id: "shared-library"
+              remote: "https://github.com/afrodriguez68/Estudio.git"
+
+jobs:
+    - script: >
+        folder('JenkinsConfig') {
+          displayName('JenkinsConfig')
+          description('Folder de configuracion de jobs')
+        }
+
+        pipelineJob('JenkinsConfig/devops-jenkins-jobs')  {
+          displayName('devops-jenkins-jobs')
+          definition  {
+              cpsScm  {
+                  scm{
+                    git {
+                        branch('main')
+                        remote{
+                          credentials('jenkins-github-token')
+                          url('https://github.com/afrodriguez68/Estudio.git')
+                        }
+                    }
+                  }
+                  scriptPath('jenkins/jenkinsFileLoadPipelines')
+              }
+          }
+          logRotator  {
+            numToKeep(5)
+          }
+        }
+
+security:
+  apiToken:
+    creationOfLegacyTokenEnabled: false
+    tokenGenerationOnCreationEnabled: false
+    usageStatisticsEnabled: true
+  sSHD:
+    port: -1
+
