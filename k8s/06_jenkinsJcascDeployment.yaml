@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: jenkinsjcasc-deployment
+  labels:
+    app:  jenkinsjcasc
+spec:
+  #Numero de replicas
+  replicas: 1
+  selector:
+    matchLabels:
+      app:  jenkinsjcasc
+  template: 
+    metadata:
+      labels:
+        app:  jenkinsjcasc
+    spec: 
+      securityContext:
+        fsGroup: 1000 
+        runAsUser: 0
+      containers:
+        - name: jenkinsjcasc
+          image:  jenkins-jcasc:1.0
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - secretRef:
+                name: jenkinsjcasc-secret
+          volumeMounts:
+            - mountPath:  /var/jenkins_home
+              name: jenkinsjcasc
+            - mountPath:  /var/jenkins_home/casc_configs/jenkins.yaml
+              name:  init-jenkins
+      volumes:
+        - name: jenkinsjcasc
+          persistentVolumeClaim:
+            claimName:  jenkinsjcasc-claim
+        - name: init-jenkins
+          configMap:
+            name: jenkinsjcasc-configmap
