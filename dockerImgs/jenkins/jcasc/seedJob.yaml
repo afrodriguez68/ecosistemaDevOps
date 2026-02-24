@@ -2,7 +2,7 @@ jobs:
   - script: |
       folder('JenkinsConfig') {
           displayName('JenkinsConfig')
-          description('Folder to store Jenkins Configuration Jobs')
+          description('JOBS para configurar Jenkins con Jcasc')
       }
 
       job('JenkinsConfig/devops-jenkins-jobs') {
