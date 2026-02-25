@@ -210,7 +210,7 @@ Durante la implementación se realizaron los siguientes ajustes de arquitectura:
 
 ---
 
-## 10. Evidencias (completar)
+## 10. Evidencias 
 
 > Reemplazar cada bloque con capturas reales del laboratorio.
 
@@ -287,15 +287,16 @@ En el repositorio GitHub (`Settings > Webhooks > Add webhook`), configurar:
 3. Confirmar respuesta HTTP `200`.
 4. Verificar en Jenkins que se haya disparado el job `ENTREGAUNISABANA/CI-CD-Pipeline`.
 
-### 12.4 Evidencia Webhook (completar)
+### 12.4 Evidencia Webhook 
 
 **Qué evidenciar:** delivery exitoso (`200`) en GitHub y ejecución disparada en Jenkins.
 
-![alt text](image-1.png)
+![alt text](image-3.png)
+![alt text](image-4.png)
 
 ---
 
-## 13. Implementación equivalente con GitHub Actions (completar)
+## 13. Implementación equivalente con GitHub Actions 
 
 Como parte del laboratorio, también se implementó el flujo CI/CD equivalente usando **GitHub Actions**.
 
@@ -425,27 +426,8 @@ jobs:
           echo "::warning::Docker build/push failed (possible registry/network issue). Workflow continues."
 ```
 
-### 13.5 Evidencias GitHub Actions (completar)
+### 13.5 Evidencias GitHub Actions 
+![alt text](image-2.png)
 
-**Qué evidenciar:** ejecución exitosa del workflow, logs por job y publicación de artefactos/imágenes.
 
-![alt text](imageGithubActions.png)
-
-### 13.6 Evidencia adicional recomendada (completar)
-
-**Qué evidenciar:** detalle de pasos Sonar y Docker con estado final del run.
-
-![alt text](imageGithubActionsDetails.png)
-
-### 13.7 Comparación breve Jenkins vs GitHub Actions (completar)
-
-- **Jenkins:** _________________________________________________
-- **GitHub Actions:** __________________________________________
-- **Conclusión comparativa:** __________________________________
-
----
-
-## 14. Conclusión
-
-Se logró implementar exitosamente un pipeline CI/CD sobre Kubernetes con Jenkins y JCasC, integrando compilación Go, análisis de calidad con SonarQube y publicación de imágenes en Docker Hub mediante Kaniko, resolviendo problemas típicos de entornos cloud-native (conectividad entre pods, permisos de workspace y ausencia de Docker daemon).
 
