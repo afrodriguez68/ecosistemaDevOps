@@ -219,9 +219,9 @@ Durante la implementación se realizaron los siguientes ajustes de arquitectura:
 **Qué evidenciar:** vista de stages en verde + consola final del job.
 
 ```md
-<img width="1197" height="744" alt="image" src="https://github.com/user-attachments/assets/ceff4d66-e839-4111-ad35-43d718de3bb4" />
-
+![alt text](imagejenkins.png)
 ```
+
 
 
 ### 10.2 Evidencia Docker Hub - Imagen publicada
@@ -229,7 +229,7 @@ Durante la implementación se realizaron los siguientes ajustes de arquitectura:
 **Qué evidenciar:** repositorio `afrodriguez68/example` con tags (`latest` y número de build).
 
 ```md
-<img width="1876" height="387" alt="image" src="https://github.com/user-attachments/assets/099de250-a9c1-4ab3-aa2b-c05927831626" />
+![alt text](imageDockerHub.png)
 
 ```
 
@@ -239,7 +239,7 @@ Durante la implementación se realizaron los siguientes ajustes de arquitectura:
 **Qué evidenciar:** dashboard del proyecto (estado, issues, quality gate).
 
 ```md
-<img width="1620" height="968" alt="image" src="https://github.com/user-attachments/assets/438eb1fc-c218-475f-9d79-78c462c2d77a" />
+![alt text](imageSonar.png)
 
 ```
 

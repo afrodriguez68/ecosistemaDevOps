@@ -1,0 +1,369 @@
+Started by user admin
+Replayed #12
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Agent ci-n7dj2 is provisioned from template CI
+---
+apiVersion: "v1"
+kind: "Pod"
+metadata:
+  annotations:
+    kubernetes.jenkins.io/last-refresh: "1771990097659"
+  labels:
+    jenkins: "slave"
+    jenkins/label-digest: "13844228ea43240b1c7b889f66ff60a2fb8a60a6"
+    jenkins/label: "CI"
+    kubernetes.jenkins.io/controller: "http___jenkinsjcasc-service_8080x"
+  name: "ci-n7dj2"
+  namespace: "laboratorios"
+spec:
+  containers:
+  - command:
+    - "cat"
+    image: "alpine/git:latest"
+    imagePullPolicy: "IfNotPresent"
+    name: "git"
+    resources: {}
+    tty: true
+    volumeMounts:
+    - mountPath: "/home/jenkins/agent"
+      name: "workspace-volume"
+      readOnly: false
+    workingDir: "/home/jenkins/agent"
+  - args:
+    - "9999999"
+    command:
+    - "sleep"
+    image: "gcr.io/kaniko-project/executor:debug"
+    imagePullPolicy: "IfNotPresent"
+    name: "kaniko"
+    resources: {}
+    tty: false
+    volumeMounts:
+    - mountPath: "/home/jenkins/agent"
+      name: "workspace-volume"
+      readOnly: false
+    workingDir: "/home/jenkins/agent"
+  - args:
+    - "9999999"
+    command:
+    - "sleep"
+    image: "sonarsource/sonar-scanner-cli:latest"
+    imagePullPolicy: "IfNotPresent"
+    name: "sonarqube"
+    resources: {}
+    tty: false
+    volumeMounts:
+    - mountPath: "/home/jenkins/agent"
+      name: "workspace-volume"
+      readOnly: false
+    workingDir: "/home/jenkins/agent"
+  - command:
+    - "cat"
+    image: "golang:1.23-alpine"
+    imagePullPolicy: "IfNotPresent"
+    name: "golang"
+    resources: {}
+    tty: true
+    volumeMounts:
+    - mountPath: "/home/jenkins/agent"
+      name: "workspace-volume"
+      readOnly: false
+    workingDir: "/home/jenkins/agent"
+  - command:
+    - "cat"
+    image: "snyk/snyk:docker"
+    imagePullPolicy: "IfNotPresent"
+    name: "snyk"
+    resources: {}
+    tty: true
+    volumeMounts:
+    - mountPath: "/home/jenkins/agent"
+      name: "workspace-volume"
+      readOnly: false
+    workingDir: "/home/jenkins/agent"
+  - env:
+    - name: "JENKINS_SECRET"
+      value: "********"
+    - name: "JENKINS_AGENT_NAME"
+      value: "ci-n7dj2"
+    - name: "JENKINS_WEB_SOCKET"
+      value: "true"
+    - name: "REMOTING_OPTS"
+      value: "-noReconnectAfter 1d"
+    - name: "JENKINS_NAME"
+      value: "ci-n7dj2"
+    - name: "JENKINS_AGENT_WORKDIR"
+      value: "/home/jenkins/agent"
+    - name: "JENKINS_URL"
+      value: "http://jenkinsjcasc-service:8080/"
+    image: "jenkins/inbound-agent:alpine-jdk17"
+    imagePullPolicy: "IfNotPresent"
+    name: "jnlp"
+    resources:
+      requests:
+        memory: "512Mi"
+        cpu: "400m"
+    securityContext:
+      privileged: true
+    tty: true
+    volumeMounts:
+    - mountPath: "/home/jenkins/agent"
+      name: "workspace-volume"
+      readOnly: false
+    workingDir: "/home/jenkins/agent"
+  - command:
+    - "cat"
+    image: "docker:27-cli"
+    imagePullPolicy: "IfNotPresent"
+    name: "docker"
+    resources: {}
+    tty: true
+    volumeMounts:
+    - mountPath: "/home/jenkins/agent"
+      name: "workspace-volume"
+      readOnly: false
+    workingDir: "/home/jenkins/agent"
+  hostNetwork: false
+  nodeSelector:
+    kubernetes.io/os: "linux"
+  restartPolicy: "Never"
+  serviceAccountName: "jenkins-slave"
+  volumes:
+  - emptyDir:
+      medium: ""
+    name: "workspace-volume"
+
+Running on ci-n7dj2 in /home/jenkins/agent/workspace/JenkinsConfig/ENTREGAUNISABANA/CI-CD-Pipeline
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Clone repository)
+[Pipeline] container
+[Pipeline] {
+[Pipeline] sh
++ rm -rf example
++ git clone --branch main --single-branch https://github.com/afrodriguez68/example.git
+Cloning into 'example'...
+[Pipeline] }
+[Pipeline] // container
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Build with Go)
+[Pipeline] container
+[Pipeline] {
+[Pipeline] dir
+Running in /home/jenkins/agent/workspace/JenkinsConfig/ENTREGAUNISABANA/CI-CD-Pipeline/example
+[Pipeline] {
+[Pipeline] sh
++ go build ./...
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // container
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Sonar analysis)
+[Pipeline] container
+[Pipeline] {
+[Pipeline] dir
+Running in /home/jenkins/agent/workspace/JenkinsConfig/ENTREGAUNISABANA/CI-CD-Pipeline/example
+[Pipeline] {
+[Pipeline] sh
++ sonar-scanner -Dsonar.projectKey=example -Dsonar.sources=. -Dsonar.working.directory=/tmp/.scannerwork-13 -Dsonar.host.url=http://sonarqube-service:9000 -Dsonar.token=squ_142adcee849833556b31b931378e0600d0d28787
+03:28:29.649 INFO  Scanner configuration file: /opt/sonar-scanner/conf/sonar-scanner.properties
+03:28:29.653 INFO  Project root configuration file: NONE
+03:28:29.667 INFO  SonarScanner CLI 8.0.1.6346
+03:28:29.673 INFO  Linux 6.6.87.2-microsoft-standard-WSL2 amd64
+03:28:30.590 INFO  Communicating with SonarQube Community Build 26.2.0.119303
+03:28:30.591 INFO  JRE provisioning: os[linux], arch[x86_64]
+03:28:32.493 INFO  Starting SonarScanner Engine...
+03:28:32.494 INFO  Java 21.0.9 Eclipse Adoptium (64-bit)
+03:28:33.698 INFO  Load global settings
+03:28:33.773 INFO  Load global settings (done) | time=74ms
+03:28:33.777 INFO  Server id: 147B411E-AZySh6dmdnvvLZmdGlCZ
+03:28:33.788 INFO  Loading required plugins
+03:28:33.788 INFO  Load plugins index
+03:28:33.802 INFO  Load plugins index (done) | time=13ms
+03:28:33.802 INFO  Load/download plugins
+03:28:34.110 INFO  Load/download plugins (done) | time=308ms
+03:28:34.450 INFO  Process project properties
+03:28:34.459 INFO  Process project properties (done) | time=10ms
+03:28:34.469 INFO  Project key: example
+03:28:34.470 INFO  Base dir: /home/jenkins/agent/workspace/JenkinsConfig/ENTREGAUNISABANA/CI-CD-Pipeline/example
+03:28:34.470 INFO  Working dir: /tmp/.scannerwork-13
+03:28:34.482 INFO  Load project settings for component key: 'example'
+03:28:34.495 INFO  Load project settings for component key: 'example' (done) | time=13ms
+03:28:34.521 INFO  Load quality profiles
+03:28:34.569 INFO  Load quality profiles (done) | time=48ms
+03:28:34.613 INFO  Load active rules
+03:28:34.865 INFO  Load active rules (done) | time=252ms
+03:28:34.873 INFO  Load analysis cache
+03:28:34.887 INFO  Load analysis cache (5.4 kB) | time=13ms
+03:28:35.037 INFO  Preprocessing files...
+03:28:35.077 INFO  2 languages detected in 6 preprocessed files (done) | time=39ms
+03:28:35.077 INFO  26 files ignored because of scm ignore settings
+03:28:35.079 INFO  Loading plugins for detected languages
+03:28:35.079 INFO  Load/download plugins
+03:28:35.203 INFO  Load/download plugins (done) | time=123ms
+03:28:35.271 INFO  Load project repositories
+03:28:35.365 INFO  Load project repositories (done) | time=95ms
+03:28:35.387 INFO  Indexing files...
+03:28:35.388 INFO  Project configuration:
+03:28:35.397 INFO  6 files indexed (done) | time=10ms
+03:28:35.398 INFO  Quality profile for docker: Sonar way
+03:28:35.398 INFO  Quality profile for go: Sonar way
+03:28:35.399 INFO  ------------- Run sensors on module example
+03:28:35.442 INFO  Load metrics repository
+03:28:35.463 INFO  Load metrics repository (done) | time=21ms
+03:28:35.771 INFO  Sensor Code Quality and Security for Go [go]
+03:28:35.800 INFO  2 folders (3 files) to be analyzed
+03:28:35.963 INFO  2/2 folders (3 files) have been analyzed
+03:28:35.964 INFO  Sensor Code Quality and Security for Go [go] (done) | time=192ms
+03:28:35.964 INFO  Sensor IaC hadolint report Sensor [iac]
+03:28:35.965 INFO  Sensor IaC hadolint report Sensor [iac] (done) | time=1ms
+03:28:35.965 INFO  Sensor Java Config Sensor [iac]
+03:28:35.971 INFO  There are no files to be analyzed for the Java language
+03:28:35.971 INFO  Sensor Java Config Sensor [iac] (done) | time=5ms
+03:28:35.972 INFO  Sensor IaC Docker Sensor [iac]
+03:28:36.025 INFO  1 source file to be analyzed
+03:28:36.072 INFO  1/1 source file has been analyzed
+03:28:36.073 INFO  Sensor IaC Docker Sensor [iac] (done) | time=102ms
+03:28:36.073 INFO  Sensor TextAndSecretsSensor [text]
+03:28:36.075 INFO  Available processors: 16
+03:28:36.075 INFO  Using 16 threads for analysis.
+03:28:36.319 INFO  The property "sonar.tests" is not set. To improve the analysis accuracy, we categorize a file as a test file if any of the following is true:
+  * The filename starts with "test"
+  * The filename contains "test." or "tests."
+  * Any directory in the file path is named: "doc", "docs", "test", "tests", "mock" or "mocks"
+  * Any directory in the file path has a name ending in "test" or "tests"
+
+03:28:36.344 INFO  Start fetching files for the text and secrets analysis
+03:28:36.352 INFO  Using Git CLI to retrieve dirty files
+03:28:36.356 WARN  Retrieving only language associated files, make sure to run the analysis inside a git repository to make use of inclusions specified via "sonar.text.inclusions"
+03:28:36.356 INFO  Starting the text and secrets analysis
+03:28:36.358 INFO  4 source files to be analyzed for the text and secrets analysis
+03:28:36.369 INFO  4/4 source files have been analyzed for the text and secrets analysis
+03:28:36.371 INFO  Sensor TextAndSecretsSensor [text] (done) | time=298ms
+03:28:36.375 INFO  ------------- Run sensors on project
+03:28:36.500 INFO  Sensor Zero Coverage Sensor
+03:28:36.508 INFO  Sensor Zero Coverage Sensor (done) | time=8ms
+03:28:36.508 INFO  ------------- Gather SCA dependencies on project
+03:28:36.513 INFO  Dependency analysis skipped
+03:28:36.522 INFO  CPD Executor Calculating CPD for 3 files
+03:28:36.529 INFO  CPD Executor CPD calculation finished (done) | time=6ms
+03:28:36.538 INFO  SCM revision ID '0810409baa014c4912f60103b53d53316b59e099'
+03:28:36.609 INFO  Analysis report generated in 75ms, dir size=272.0 kB
+03:28:36.630 INFO  Analysis report compressed in 21ms, zip size=39.6 kB
+03:28:36.651 INFO  Analysis report uploaded in 20ms
+03:28:36.653 INFO  ANALYSIS SUCCESSFUL, you can find the results at: http://sonarqube-service:9000/dashboard?id=example
+03:28:36.653 INFO  Note that you will be able to access the updated dashboard once the server has processed the submitted analysis report
+03:28:36.654 INFO  More about the report processing at http://sonarqube-service:9000/api/ce/task?id=3656cf35-bfad-4db4-a619-ac131ec0f32b
+03:28:36.667 INFO  Analysis total time: 2.464 s
+03:28:36.668 INFO  SonarScanner Engine completed successfully
+03:28:36.740 INFO  EXECUTION SUCCESS
+03:28:36.741 INFO  Total time: 7.096s
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // container
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Build and Push Docker image)
+[Pipeline] container
+[Pipeline] {
+[Pipeline] withCredentials
+Masking supported pattern matches of $DOCKERHUB_TOKEN
+[Pipeline] {
+[Pipeline] dir
+Running in /home/jenkins/agent/workspace/JenkinsConfig/ENTREGAUNISABANA/CI-CD-Pipeline/example
+[Pipeline] {
+[Pipeline] sh
++ IMAGE_NAME=docker.io/afrodriguez68/example
++ IMAGE_TAG=13
++ echo 'Publishing image to docker.io/afrodriguez68/example:13 and docker.io/afrodriguez68/example:latest'
+Publishing image to docker.io/afrodriguez68/example:13 and docker.io/afrodriguez68/example:latest
++ mkdir -p /kaniko/.docker
++ printf '%s' '{"auths":{"https://index.docker.io/v1/":{"username":"afrodriguez68","password":"****"}}}'
++ /kaniko/executor --context /home/jenkins/agent/workspace/JenkinsConfig/ENTREGAUNISABANA/CI-CD-Pipeline/example --dockerfile /home/jenkins/agent/workspace/JenkinsConfig/ENTREGAUNISABANA/CI-CD-Pipeline/example/Dockerfile --destination docker.io/afrodriguez68/example:13 --destination docker.io/afrodriguez68/example:latest
+[36mINFO[0m[0000] Resolved base name golang:1.23-alpine to builder 
+[36mINFO[0m[0000] Using dockerignore file: /home/jenkins/agent/workspace/JenkinsConfig/ENTREGAUNISABANA/CI-CD-Pipeline/example/.dockerignore 
+[36mINFO[0m[0000] Retrieving image manifest golang:1.23-alpine 
+[36mINFO[0m[0000] Retrieving image golang:1.23-alpine from registry index.docker.io 
+[36mINFO[0m[0001] Retrieving image manifest alpine:3.21        
+[36mINFO[0m[0001] Retrieving image alpine:3.21 from registry index.docker.io 
+[36mINFO[0m[0003] Built cross stage deps: map[0:[/app/microservice]] 
+[36mINFO[0m[0003] Retrieving image manifest golang:1.23-alpine 
+[36mINFO[0m[0003] Returning cached image manifest              
+[36mINFO[0m[0003] Executing 0 build triggers                   
+[36mINFO[0m[0003] Building stage 'golang:1.23-alpine' [idx: '0', base-idx: '-1'] 
+[36mINFO[0m[0003] Unpacking rootfs as cmd COPY go.mod ./ requires it. 
+[36mINFO[0m[0010] WORKDIR /app                                 
+[36mINFO[0m[0010] Cmd: workdir                                 
+[36mINFO[0m[0010] Changed working directory to /app            
+[36mINFO[0m[0010] Creating directory /app with uid -1 and gid -1 
+[36mINFO[0m[0010] Taking snapshot of files...                  
+[36mINFO[0m[0010] COPY go.mod ./                               
+[36mINFO[0m[0010] Taking snapshot of files...                  
+[36mINFO[0m[0010] RUN go mod download                          
+[36mINFO[0m[0010] Initializing snapshotter ...                 
+[36mINFO[0m[0010] Taking snapshot of full filesystem...        
+[36mINFO[0m[0013] Cmd: /bin/sh                                 
+[36mINFO[0m[0013] Args: [-c go mod download]                   
+[36mINFO[0m[0013] Running: [/bin/sh -c go mod download]        
+go: no module dependencies to download
+[36mINFO[0m[0013] Taking snapshot of full filesystem...        
+[36mINFO[0m[0014] COPY . .                                     
+[36mINFO[0m[0014] Taking snapshot of files...                  
+[36mINFO[0m[0014] RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o microservice ./cmd/server 
+[36mINFO[0m[0014] Cmd: /bin/sh                                 
+[36mINFO[0m[0014] Args: [-c CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o microservice ./cmd/server] 
+[36mINFO[0m[0014] Running: [/bin/sh -c CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o microservice ./cmd/server] 
+[36mINFO[0m[0020] Taking snapshot of full filesystem...        
+[36mINFO[0m[0022] Saving file app/microservice for later use   
+[36mINFO[0m[0022] Deleting filesystem...                       
+[36mINFO[0m[0022] Retrieving image manifest alpine:3.21        
+[36mINFO[0m[0022] Returning cached image manifest              
+[36mINFO[0m[0022] Executing 0 build triggers                   
+[36mINFO[0m[0022] Building stage 'alpine:3.21' [idx: '1', base-idx: '-1'] 
+[36mINFO[0m[0022] Unpacking rootfs as cmd RUN addgroup -S app && adduser -S app -G app requires it. 
+[36mINFO[0m[0023] WORKDIR /app                                 
+[36mINFO[0m[0023] Cmd: workdir                                 
+[36mINFO[0m[0023] Changed working directory to /app            
+[36mINFO[0m[0023] Creating directory /app with uid -1 and gid -1 
+[36mINFO[0m[0023] Taking snapshot of files...                  
+[36mINFO[0m[0023] RUN addgroup -S app && adduser -S app -G app 
+[36mINFO[0m[0023] Initializing snapshotter ...                 
+[36mINFO[0m[0023] Taking snapshot of full filesystem...        
+[36mINFO[0m[0024] Cmd: /bin/sh                                 
+[36mINFO[0m[0024] Args: [-c addgroup -S app && adduser -S app -G app] 
+[36mINFO[0m[0024] Running: [/bin/sh -c addgroup -S app && adduser -S app -G app] 
+[36mINFO[0m[0024] Taking snapshot of full filesystem...        
+[36mINFO[0m[0024] COPY --from=builder /app/microservice ./microservice 
+[36mINFO[0m[0024] Taking snapshot of files...                  
+[36mINFO[0m[0024] USER app                                     
+[36mINFO[0m[0024] Cmd: USER                                    
+[36mINFO[0m[0024] EXPOSE 8080                                  
+[36mINFO[0m[0024] Cmd: EXPOSE                                  
+[36mINFO[0m[0024] Adding exposed port: 8080/tcp                
+[36mINFO[0m[0024] ENTRYPOINT ["/app/microservice"]             
+[36mINFO[0m[0024] Pushing image to docker.io/afrodriguez68/example:13 
+[36mINFO[0m[0028] Pushed index.docker.io/afrodriguez68/example@sha256:3b1ec31b032dedce34136f2ed11de9f742c4271699805da78445168e1a5aa62e 
+[36mINFO[0m[0028] Pushing image to docker.io/afrodriguez68/example:latest 
+[36mINFO[0m[0031] Pushed index.docker.io/afrodriguez68/example@sha256:3b1ec31b032dedce34136f2ed11de9f742c4271699805da78445168e1a5aa62e 
++ echo 'Push completed for docker.io/afrodriguez68/example:13'
+Push completed for docker.io/afrodriguez68/example:13
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // withCredentials
+[Pipeline] }
+[Pipeline] // container
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS
