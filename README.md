@@ -170,11 +170,7 @@ Para publicar en Docker Hub se requiere credencial:
 - **Username:** usuario Docker Hub
 - **Password:** token Docker Hub con permisos **Read & Write**
 
-### 7.2 SonarQube Token
 
-En SonarQube se generó un token de análisis para el proyecto y se usó en el pipeline.
-
-> Recomendación: mover token a credencial Jenkins (secret text) y no dejarlo hardcodeado.
 
 ---
 
@@ -193,7 +189,7 @@ El pipeline vive en:
 	 Ejecuta compilación con `go build ./...`.
 
 3. **Sonar analysis**  
-	 Ejecuta `sonar-scanner` contra `http://sonarqube-service:9000` y usa working dir temporal en `/tmp` para evitar errores de permisos (`.scannerwork`).
+	 Ejecuta `sonar-scanner` contra `http://sonarqube-service:9000` y usa working dir temporal en `/tmp`.
 
 4. **Build and Push Docker image**  
 	 Construye y publica imagen con Kaniko en Docker Hub:
@@ -223,39 +219,29 @@ Durante la implementación se realizaron los siguientes ajustes de arquitectura:
 **Qué evidenciar:** vista de stages en verde + consola final del job.
 
 ```md
-![Pipeline exitoso](./evidencias/jenkins-pipeline-ok.png)
+<img width="1197" height="744" alt="image" src="https://github.com/user-attachments/assets/ceff4d66-e839-4111-ad35-43d718de3bb4" />
+
 ```
 
-**Observaciones:**
-
-- _________________________________________________
-- _________________________________________________
 
 ### 10.2 Evidencia Docker Hub - Imagen publicada
 
 **Qué evidenciar:** repositorio `afrodriguez68/example` con tags (`latest` y número de build).
 
 ```md
-![Docker Hub tags](./evidencias/dockerhub-tags.png)
+<img width="1876" height="387" alt="image" src="https://github.com/user-attachments/assets/099de250-a9c1-4ab3-aa2b-c05927831626" />
+
 ```
 
-**Observaciones:**
-
-- _________________________________________________
-- _________________________________________________
 
 ### 10.3 Evidencia SonarQube - Resultado de análisis
 
 **Qué evidenciar:** dashboard del proyecto (estado, issues, quality gate).
 
 ```md
-![SonarQube resultado](./evidencias/sonarqube-analysis.png)
+<img width="1620" height="968" alt="image" src="https://github.com/user-attachments/assets/438eb1fc-c218-475f-9d79-78c462c2d77a" />
+
 ```
-
-**Observaciones:**
-
-- _________________________________________________
-- _________________________________________________
 
 ---
 
