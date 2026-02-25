@@ -14,7 +14,7 @@ jobs:
                       credentials('git-creds-devops')
                       url('https://github.com/afrodriguez68/ecosistemaDevOps.git')
                   }
-                  branch('*/master')
+                  branch('*/feature/k8s')
               }
           }
           steps {

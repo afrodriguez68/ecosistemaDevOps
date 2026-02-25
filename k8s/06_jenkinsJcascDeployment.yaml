@@ -15,6 +15,8 @@ spec:
       labels:
         app:  jenkinsjcasc
     spec: 
+      serviceAccountName: jenkins-slave
+      automountServiceAccountToken: true
       securityContext:
         fsGroup: 1000 
         runAsUser: 0
@@ -29,12 +31,7 @@ spec:
           volumeMounts:
             - mountPath:  /var/jenkins_home
               name: jenkinsjcasc
-            - mountPath:  /var/jenkins_home/casc_configs/jenkins.yaml
-              name:  init-jenkins
       volumes:
         - name: jenkinsjcasc
           persistentVolumeClaim:
             claimName:  jenkinsjcasc-claim
-        - name: init-jenkins
-          configMap:
-            name: jenkinsjcasc-configmap

@@ -9,6 +9,9 @@ spec:
   - name: jenkinsjcasc
     port: 8080
     nodePort: 30001
+  - name: jnlp
+    port: 50000
+    nodePort: 30002
   type: NodePort
   selector:
     app:  jenkinsjcasc
