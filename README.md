@@ -15,7 +15,7 @@
 Implementar un flujo **CI/CD en Kubernetes** con Jenkins configurado por JCasC, para:
 
 1. Clonar un repositorio Git.
-2. Compilar una aplicación Go.
+2. Compilar una aplicación Go. (repo involucrado https://github.com/afrodriguez68/example.git)
 3. Ejecutar análisis estático con SonarQube.
 4. Construir y publicar imagen en Docker Hub.
 
