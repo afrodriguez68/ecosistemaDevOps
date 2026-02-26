@@ -6,7 +6,8 @@
 - **Programa:** Maestría en Arquitectura de Software
 - **Asignatura:** Fundamentos de DevOps
 - **Estudiante:** Andrés Rodríguez
-- **Rol profesional:** Líder Técnico DevOps
+- **Instructora:**  María Fernanda Ochoa Paipilla
+- **Rol profesional:** Líder Técnico DevOps 
 
 ---
 
@@ -90,8 +91,6 @@ Antes de ejecutar el laboratorio, validar:
 ---
 
 ## 5. Despliegue de Jenkins con JCasC
-
-> Nota: este repositorio ya contiene los manifiestos y configuración. Esta sección documenta el procedimiento ejecutado.
 
 ### 5.1 Configuración JCasC
 
@@ -211,8 +210,6 @@ Durante la implementación se realizaron los siguientes ajustes de arquitectura:
 ---
 
 ## 10. Evidencias 
-
-> Reemplazar cada bloque con capturas reales del laboratorio.
 
 ### 10.1 Evidencia Jenkins - Ejecución exitosa del pipeline
 
