@@ -1,0 +1,133 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: snyk-monitor-secret
+  namespace: laboratorios
+type: Opaque
+stringData:
+  # Token de API de Snyk: https://app.snyk.io/account
+  SNYK_TOKEN: "REPLACE_WITH_SNYK_TOKEN"
+  # Integration ID generado al agregar Kubernetes Integration en Snyk
+  SNYK_INTEGRATION_ID: "REPLACE_WITH_SNYK_INTEGRATION_ID"
+  # Slug o ID de la organizacion en Snyk
+  SNYK_ORG: "REPLACE_WITH_SNYK_ORG"
+  # Nombre visible del cluster en Snyk
+  SNYK_CLUSTER_NAME: "laboratorios-cluster"
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: snyk-monitor
+  namespace: laboratorios
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: snyk-monitor
+rules:
+  - apiGroups: [""]
+    resources:
+      - pods
+      - services
+      - namespaces
+      - nodes
+      - replicationcontrollers
+      - persistentvolumes
+      - persistentvolumeclaims
+      - resourcequotas
+      - limitranges
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["apps"]
+    resources:
+      - deployments
+      - daemonsets
+      - replicasets
+      - statefulsets
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["batch"]
+    resources:
+      - jobs
+      - cronjobs
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["networking.k8s.io"]
+    resources:
+      - ingresses
+      - networkpolicies
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["extensions"]
+    resources:
+      - ingresses
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["rbac.authorization.k8s.io"]
+    resources:
+      - roles
+      - rolebindings
+      - clusterroles
+      - clusterrolebindings
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: snyk-monitor
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: snyk-monitor
+subjects:
+  - kind: ServiceAccount
+    name: snyk-monitor
+    namespace: laboratorios
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: snyk-monitor
+  namespace: laboratorios
+  labels:
+    app: snyk-monitor
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: snyk-monitor
+  template:
+    metadata:
+      labels:
+        app: snyk-monitor
+    spec:
+      serviceAccountName: snyk-monitor
+      containers:
+        - name: snyk-monitor
+          image: snyk/kubernetes-monitor:2.22.14
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: SNYK_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: snyk-monitor-secret
+                  key: SNYK_TOKEN
+            - name: SNYK_INTEGRATION_ID
+              valueFrom:
+                secretKeyRef:
+                  name: snyk-monitor-secret
+                  key: SNYK_INTEGRATION_ID
+            - name: SNYK_ORG
+              valueFrom:
+                secretKeyRef:
+                  name: snyk-monitor-secret
+                  key: SNYK_ORG
+            - name: SNYK_CLUSTER_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: snyk-monitor-secret
+                  key: SNYK_CLUSTER_NAME
+            - name: SNYK_EXCLUDE_NAMESPACES
+              value: "kube-system,kube-public,kube-node-lease"
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
